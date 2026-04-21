@@ -162,3 +162,15 @@
 .wave-animate-reverse {
   animation: wave-flow 15s linear infinite reverse;
 }
+
+/* Custom Scrollbar for Navbar Dropdowns */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thumb-blue-700::-webkit-scrollbar-thumb {
+  background-color: #0145F2;
+  border-radius: 10px;
+}
+.scrollbar-track-transparent::-webkit-scrollbar-track {
+  background: transparent;
+}

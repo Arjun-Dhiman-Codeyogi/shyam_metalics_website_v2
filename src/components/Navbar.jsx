@@ -27,26 +27,26 @@ const navLinks = {
           {
             label: 'Carbon Steel',
             links: [
-              { to: '/pellet', label: 'Pellet' },
-              { to: '/sponge-iron', label: 'Sponge Iron' },
-              { to: '/pig-iron', label: 'Pig Iron' },
-              { to: '/billet', label: 'Billet' },
-              { to: '/tmt-bar', label: 'TMT Bar' },
-              { to: '/structural-steel', label: 'Structural Steel' },
-              { to: '/wire-rods', label: 'Wire Rods' },
-              { to: '/crash-barrier', label: 'Crash Barrier' }
+              { to: '/carbon-steel/pellet', label: 'Pellet' },
+              { to: '/carbon-steel/sponge-iron', label: 'Sponge Iron' },
+              { to: '/carbon-steel/pig-iron', label: 'Pig Iron' },
+              { to: '/carbon-steel/billet', label: 'Billet' },
+              { to: '/carbon-steel/tmt-bar', label: 'TMT Bar' },
+              { to: '/carbon-steel/structural-steel', label: 'Structural Steel' },
+              { to: '/carbon-steel/wire-rods', label: 'Wire Rods' },
+              { to: '/carbon-steel/crash-barrier', label: 'Crash Barrier' }
             ]
           },
           {
             label: 'Stainless Steel',
             links: [
-              { to: '/ss-billets', label: 'Stainless Steel Billets' },
-              { to: '/ss-rebar', label: 'SS Rebar' },
-              { to: '/ss-hot-rolled-bar', label: 'SS Hot Rolled Bar' },
-              { to: '/ss-bright-bar', label: 'SS Bright Bar' },
-              { to: '/ss-wires', label: 'SS Wires' },
-              { to: '/ss-welding-wires', label: 'SS Welding Wires' },
-              { to: '/ss-wire-rod', label: 'SS Wire Rod' },
+              { to: '/stainless-steel/ss-billets', label: 'Stainless Steel Billets' },
+              { to: '/stainless-steel/ss-rebar', label: 'SS Rebar' },
+              { to: '/stainless-steel/ss-hot-rolled-bar', label: 'SS Hot Rolled Bar' },
+              { to: '/stainless-steel/ss-bright-bar', label: 'SS Bright Bar' },
+              { to: '/stainless-steel/ss-wires', label: 'SS Wires' },
+              { to: '/stainless-steel/ss-welding-wires', label: 'SS Welding Wires' },
+              { to: '/stainless-steel/ss-wire-rod', label: 'SS Wire Rod' },
             ]
           },
           { label: 'Ferro Alloys', to: '/ferro-alloys', links: [] },
@@ -54,7 +54,7 @@ const navLinks = {
             label: 'Flat Products',
             links: [
               { to: '/flat-products', label: 'Flat Products' },
-              { to: '/pipe-hollow-sections', label: 'Pipe & Hollow Sections' }
+              { to: '/flat-products/pipe-hollow-sections', label: 'Pipe & Hollow Sections' }
             ]
           }
         ]
@@ -62,18 +62,18 @@ const navLinks = {
       {
         label: 'Aluminium',
         links: [
-          { to: '/kitchen-foil', label: 'Kitchen Foil Range' },
-          { to: '/battery-foil', label: 'Battery Foil' },
-          { to: '/bare-aluminium', label: 'Bare Aluminium Foil' },
-          { to: '/fin-stock', label: 'Fin Stock' },
+          { to: '/aluminium/kitchen-foil', label: 'Kitchen Foil Range' },
+          { to: '/aluminium/battery-foil', label: 'Battery Foil' },
+          { to: '/aluminium/bare-aluminium', label: 'Bare Aluminium Foil' },
+          { to: '/aluminium/finstocks', label: 'Fin Stock' },
         ]
       },
       {
         label: 'Energy & Others',
         links: [
-          { to: '/renewable-power', label: 'Renewable Power' },
-          { to: '/captive-power', label: 'Captive Power' },
-          { to: '/railway-wagons', label: 'Railway Wagons' },
+          { to: '/energy/renewable-power', label: 'Renewable Power' },
+          { to: '/energy/captive-power', label: 'Captive Power' },
+          { to: '/energy/railway-wagons', label: 'Railway Wagons' },
         ]
       }
     ]
@@ -106,7 +106,15 @@ const navLinks = {
       {
         label: 'Stock Exchange Compliances',
         links: [
-          { to: '/stock-exchange-compliances', label: 'Stock Exchange Compliances' }
+          { to: '/shareholding-pattern', label: 'Shareholding Pattern' },
+          { to: '/corporate-governance-report', label: 'Corporate Governance Report' },
+          { to: '/reconciliation-share-capital-audit-report', label: 'Reconciliation Share Capital Audit Report' },
+          { to: '/investors-grievances-report', label: 'Investors Grievances Report' },
+          { to: '/integrated-financials', label: 'Integrated Financials' },
+          { to: '/integrated-governance', label: 'Integrated Governance' },
+          { to: '/regulation-74-5', label: 'Regulation 74(5)' },
+          { to: '/regulation-40-9', label: 'Regulation 40(9)' },
+          { to: '/regulation-7-3', label: 'Regulation 7(3)' },
         ]
       },
       { label: 'Investor Analyst Meet', to: '/investor-analyst-meet', links: [] },
@@ -233,7 +241,7 @@ const NestedMenuItem = ({ item, level = 0 }) => {
           <motion.div
             initial={{ opacity: 0, x: -5 }}
             animate={{ opacity: 1, x: 0 }}
-            className={`w-[260px] py-1 bg-white shadow-[0_8px_30px_rgba(0,0,0,0.12)] rounded-lg border border-slate-100`}
+            className={`w-[260px] py-1 bg-white shadow-[0_8px_30px_rgba(0,0,0,0.12)] rounded-lg border border-slate-100 ${item.links.length > 4 ? 'max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-blue-700 scrollbar-track-transparent' : ''}`}
           >
             {item.links.map((link, i) => (
               <NestedMenuItem key={link.to || i} item={link} level={level + 1} />
